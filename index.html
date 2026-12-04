@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Início</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#151515">
+<style>
+:root{--bg:#151515;--card:#202020;--pill:#4a2a14;--orange:#e87000;--muted:#a8a8a8;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:#fff;font-family:-apple-system,"SF Pro Text","Inter",Roboto,Arial,sans-serif}
+.app{position:fixed;left:0;right:0;top:0;bottom:0;max-width:430px;margin:0 auto;overflow:hidden}
+.scroll{height:100%;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 24px 100px}
+.scroll::-webkit-scrollbar{display:none}
+.top{display:flex;align-items:center;justify-content:space-between}
+.avatar{width:40px;height:40px;border-radius:50%;background:#262626;display:grid;place-items:center}
+.right{display:flex;align-items:center;gap:14px}
+.eye{background:none;border:0;color:#fff;width:28px;height:28px;display:grid;place-items:center;cursor:pointer;padding:0}
+.sw{display:flex;background:#242424;border-radius:30px;padding:2px;gap:0;width:100px;height:43px}
+.sw span{flex:1;border-radius:30px;display:grid;place-items:center}
+.sw .on{background:#151515}
+.flag{width:24px;height:24px;border-radius:50%;background:#1f9d3a;position:relative;overflow:hidden}
+.flag i{position:absolute;inset:5px 2px;background:#f6d51b;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.flag b{position:absolute;inset:8px;border-radius:50%;background:#27348b}
+.globe{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 60% 40%,#7d86e0 0 18%,#3140a8 20%)}
+.ask{margin-top:25px;background:#222;border-radius:30px;padding:0 12px;height:40px;display:flex;align-items:center;gap:12px;color:#8d8d8d;font-size:16px}
+.spark{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#f3a35a,#d9822b);display:grid;place-items:center}
+.lbl{margin-top:26px;color:var(--muted);font-size:14px}
+.bal{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.val{font-size:32px;font-weight:600;letter-spacing:-.5px;cursor:pointer;user-select:none;line-height:1.2}
+.dots{letter-spacing:2px}
+.pills{display:flex;gap:8px;margin-top:26px}
+.pill{background:var(--pill);color:#f08c3a;border:0;border-radius:30px;height:39px;padding:0 17px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;font-family:inherit}
+.tiles{display:flex;gap:12px;margin:32px -24px 0;padding:0 24px;overflow-x:auto}
+.tiles::-webkit-scrollbar{display:none}
+.tile{flex:0 0 102px;height:102px;background:var(--card);border-radius:18px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;line-height:1.15}
+.banner{margin-top:32px;height:173px;border-radius:8px;background:#2b2b2b;position:relative;overflow:hidden}
+.banner h3{position:absolute;left:20px;top:42px;width:160px;font-size:19px;font-weight:300;line-height:1.05;letter-spacing:-.3px}
+.banner h3 b{font-weight:700}
+.cardimg{position:absolute;right:14px;top:10px;width:138px;height:100px;border-radius:15px;background:linear-gradient(135deg,#cfcfcf,#8a8a8a);transform:rotate(-6deg)}
+.cardimg:before{content:"inter";position:absolute;left:34px;top:18px;font-weight:700;font-size:24px;color:#e9e9e9;transform:rotate(-12deg);letter-spacing:-1px}
+.cardimg:after{content:"";position:absolute;left:40px;bottom:22px;width:22px;height:22px;border-radius:50%;background:#e04b3a;box-shadow:14px -5px 0 #f1a42a;opacity:.9}
+.x2{position:absolute;right:12px;top:98px;background:#6bd0f7;color:#fff;font-weight:700;border-radius:8px;padding:5px 7px;font-size:13px}
+.cta{position:absolute;right:25px;bottom:14px;width:137px;height:22px;border-radius:5px;background:var(--orange);border:0;color:#fff;font-weight:700;font-size:12px;font-family:inherit}
+.post{margin-top:32px;background:var(--card);border-radius:20px;padding:16px 16px 20px}
+.ph{display:flex;align-items:center;gap:10px}
+.pa{width:31px;height:31px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;font-size:11px}
+.ph strong{font-size:15px;font-weight:600}
+.ph small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.ph time{margin-left:auto;color:var(--muted);font-size:12px;align-self:flex-start}
+.post p{margin-top:12px;color:#bdbdbd;font-size:13px;line-height:1.5}
+.tab{position:absolute;left:0;right:0;bottom:0;height:calc(58px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#161616;border-top:1px solid #2a2a2a;display:flex}
+.tab:before{content:"";position:absolute;top:-1px;left:0;width:20%;height:2px;background:var(--orange)}
+.tab button{flex:1;background:none;border:0;color:#b5b5b5;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:inherit}
+.tab button.a{color:#fff;font-weight:600}
+.ic{width:20px;height:18px;border-radius:5px;background:#b5b5b5;position:relative}
+.a .ic{background:var(--orange)}
+.bdg:after{content:"";position:absolute;right:-5px;top:-4px;width:8px;height:8px;border-radius:50%;background:#e66}
+.fs{position:fixed;z-index:50;right:10px;top:calc(env(safe-area-inset-top,0px) + 4px);width:30px;height:30px;border-radius:8px;border:0;background:rgba(255,255,255,.08);display:grid;place-items:center;cursor:pointer;padding:0}
+.fs.hide{display:none}
+.toast{position:fixed;z-index:60;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);background:#2a2a2a;color:#fff;font-size:13px;line-height:1.4;padding:12px 14px;border-radius:12px;display:none}
+.toast.on{display:block}
+.tab button svg{width:26px;height:26px;fill:currentColor}
+.tab .a svg{color:var(--orange)}
+.bdg{position:relative;display:block;line-height:0}
+.page{position:absolute;inset:0;z-index:20;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 14px) 24px 24px;display:none}
+.page.on{display:block}
+.pbar{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600;margin-bottom:28px}
+.pbar button{background:#262626;border:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.pv{font-size:32px;font-weight:600;margin-top:6px}
+#inp{width:100%;margin-top:8px;height:48px;border-radius:14px;border:1px solid #333;background:#202020;color:#fff;font-size:18px;padding:0 14px;font-family:inherit;outline:none}
+#inp:focus{border-color:var(--orange)}
+.save{margin-top:18px;width:100%;height:48px;border-radius:14px;border:0;background:var(--orange);color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.msg{margin-top:14px;color:#f08c3a;font-size:14px;min-height:20px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="scroll">
+  <div class="top">
+    <div class="avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3z"/></svg></div>
+    <div class="right">
+      <button class="eye" id="eye" aria-label="Mostrar ou ocultar saldo">
+        <svg id="eyeIco" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 12c3-6 17-6 20 0"/><circle cx="12" cy="13" r="3" fill="#fff"/></svg>
+      </button>
+      <div class="sw"><span class="on"><div class="flag"><i></i><b></b></div></span><span><div class="globe"></div></span></div>
+    </div>
+  </div>
+
+  <div class="ask"><div class="spark"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></div>Pergunte à Seven</div>
+
+  <div class="lbl">Saldo</div>
+  <div class="bal">
+    <div class="val" id="val">R$ 938,53</div>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+  </div>
+
+  <div class="pills">
+    <button class="pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f08c3a" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l3 3-3 3-3-3zM12 15l3 3-3 3-3-3zM3 12l3-3 3 3-3 3zM15 12l3-3 3 3-3 3z"/></svg>Pix</button>
+    <button class="pill">Pagar</button>
+    <button class="pill">Cartões</button>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M5 10c0-3 3-5 7-5s7 2 7 5v3c0 2-1 4-3 5v2h-3v-1h-2v1H8v-2c-2-1-3-3-3-5z"/><circle cx="15" cy="10" r=".8" fill="#fff"/></svg><span>Meu<br>Porquinho</span></div>
+    <div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="3"/><text x="12" y="13" text-anchor="middle" font-size="9" fill="#fff" stroke="none" font-weight="700">$</text></svg><span>Recargas</span></div>
+    <div class="tile" id="goPoup" style="cursor:pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><text x="12" y="16.5" text-anchor="middle" font-size="12" fill="#fff" stroke="none" font-weight="700">$</text></svg><span>Poupança</span></div>
+    <div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M5 15h4"/></svg><span>Cartões</span></div>
+  </div>
+
+  <div class="banner">
+    <h3>No <b>Inter One</b>, seu cartão pontua mais e você tem novos benefícios.</h3>
+    <div class="cardimg"></div><div class="x2">2x</div>
+    <button class="cta">Eu quero</button>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="pa">//</div><div><strong>Inter BR</strong><small>@interbr</small></div><time>5h</time></div>
+    <p>Mais um reconhecimento chegou: o Inter está entre as marcas mais valiosas do país. Deixa um 🏆 aqui nos comentários.</p>
+  </div>
+</div>
+
+<div class="page" id="poup">
+  <div class="pbar"><button id="back" aria-label="Voltar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span>Poupança</span></div>
+  <div class="lbl">Saldo atual</div>
+  <div class="pv" id="pv"></div>
+  <label class="lbl" for="inp" style="display:block;margin-top:34px">Novo saldo (R$)</label>
+  <input id="inp" inputmode="decimal" placeholder="0,00" autocomplete="off">
+  <button class="save" id="save">Salvar saldo</button>
+  <p class="msg" id="msg"></p>
+</div>
+<nav class="tab">
+  <button class="a"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 3l9 8.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button><svg viewBox="0 0 24 24"><path d="M2 21V11l5-3 5 3 6-6 4 3v13z"/></svg>Invest</button>
+  <button><span class="bdg"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M3 21L15 4M8 21L20 5M13 22L23 11M3 15l6-8"/></svg></span>Forum</button>
+  <button><svg viewBox="0 0 24 24"><path d="M4.5 8h15l1 13h-17z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"/></svg>Shop</button>
+  <button><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="3" rx="1.5"/><rect x="3" y="10.5" width="18" height="3" rx="1.5"/><rect x="3" y="16" width="18" height="3" rx="1.5"/></svg>Todos</button>
+</nav>
+</div>
+
+<script>
+(function(){
+  var shown = true; window.__bal = 938.53; var fmt = function(n){return 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}; window.__fmt = fmt; window.__render = function(){ render(); };
+  var val = document.getElementById('val');
+  var ico = document.getElementById('eyeIco');
+  var eyeOpen = '<path d="M2 12c3-6 17-6 20 0"/><circle cx="12" cy="13" r="3" fill="#fff"/>';
+  var shut = '<path d="M2 11c3 6 17 6 20 0M7 15l-2 3M12 17v3M17 15l2 3"/>';
+  function render(){
+    val.innerHTML = shown ? fmt(window.__bal) : '<span class="dots">R$ ••••</span>';
+    ico.innerHTML = shown ? eyeOpen : shut;
+  }
+  document.getElementById('eye').addEventListener('click', function(){ shown = !shown; render(); });
+  val.addEventListener('click', function(){ shown = !shown; render(); });
+  render();
+})();
+</script>
+<script>
+(function(){
+  var page = document.getElementById('poup'), pv = document.getElementById('pv'), inp = document.getElementById('inp'), msg = document.getElementById('msg');
+  function show(){ pv.textContent = window.__fmt(window.__bal); msg.textContent=''; inp.value=''; page.classList.add('on'); }
+  function hide(){ page.classList.remove('on'); }
+  document.getElementById('goPoup').addEventListener('click', show);
+  document.getElementById('back').addEventListener('click', hide);
+  document.getElementById('save').addEventListener('click', function(){
+    var n = parseFloat(inp.value.replace(/\./g,'').replace(',','.'));
+    if (isNaN(n) || n < 0) { msg.textContent = 'Digite um valor válido.'; return; }
+    window.__bal = n; window.__render(); pv.textContent = window.__fmt(n); inp.value=''; msg.textContent = 'Saldo atualizado.';
+  });
+})();
+</script>
+</body>
+</html>
