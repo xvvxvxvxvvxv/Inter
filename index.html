@@ -171,5 +171,16 @@ html,body{height:100%;background:var(--bg);color:#fff;font-family:-apple-system,
   });
 })();
 </script>
+<script>
+(function(){
+  var standalone = window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  if (!standalone) return;
+  var a = document.querySelector('.app');
+  function fit(){ a.style.height = Math.max(window.innerHeight, window.screen.height) + 'px'; }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+})();
+</script>
 </body>
 </html>
